@@ -90,21 +90,6 @@ jobs:
           [ -z "$PKG_NAME" ] && PKG_NAME="com.retro.kamera02mp"
           cat << EOF > "$MAIN_ACT"
           package $PKG_NAME;
-          - name: 8. Sync Capacitor & Build Debug APK
-    run: |
-      npx cap sync android
-      SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
-      cat << EOF > android/local.properties
-sdk.dir=$SDK_ROOT
-EOF
-      find android -name "variables.gradle" -o -name "build.gradle*" | xargs -r sed -i \
-        -e 's/compileSdkVersion\s*=\s*[0-9]\+/compileSdkVersion = 34/g' \
-        -e 's/targetSdkVersion\s*=\s*[0-9]\+/targetSdkVersion = 34/g' \
-        -e 's/compileSdk\s*=\s*[0-9]\+/compileSdk = 34/g' \
-        -e 's/targetSdk\s*=\s*[0-9]\+/targetSdk = 34/g'
-      cd android
-      chmod +x gradlew
-      ./gradlew assembleDebug --warning-mode=none
 
           import android.Manifest;
           import android.content.pm.PackageManager;
@@ -132,25 +117,3 @@ EOF
                   }
               }
           }
-          EOF
-
-- name: 8. Sync Capacitor & Build Debug APK
-    run: |
-      npx cap sync android
-      SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
-      cat << EOF > android/local.properties
-sdk.dir=$SDK_ROOT
-EOF
-      find android -name "variables.gradle" -o -name "build.gradle*" | xargs -r sed -i \
-        -e 's/compileSdkVersion\s*=\s*[0-9]\+/compileSdkVersion = 34/g' \
-        -e 's/targetSdkVersion\s*=\s*[0-9]\+/targetSdkVersion = 34/g' \
-        -e 's/compileSdk\s*=\s*[0-9]\+/compileSdk = 34/g' \
-        -e 's/targetSdk\s*=\s*[0-9]\+/targetSdk = 34/g'
-      cd android
-      chmod +x gradlew
-      ./gradlew assembleDebug --warning-mode=none
-      - name: 9. Upload File APK ke GitHub Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: Kamera-Retro-02MP-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
