@@ -119,7 +119,7 @@ jobs:
           }
           EOF
 
-      - name: 8. Sync Capacitor & Build Debug APK
+      - name: 8. Build Kamera Retro 0.2 MP (Android APK)
         run: |
           npx cap sync android
           SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
